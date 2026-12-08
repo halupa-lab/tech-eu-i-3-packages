@@ -1,0 +1,22 @@
+# /config/packages/tech_eu_i_3/tech_eu_i_3_pumps.yaml
+# Pumps of the two underfloor circuits (Wilo), TECH EU-i-3 Plus through tech-controllers v3.1.0 (eModul cloud).
+# The valve opening sensor of each built-in valve carries the attribute `valvePump` ("on" / "off"):
+# tech-controllers sensor.py sets it from the valve tile's params.valvePump (1 = on). Read-only: HA never writes to TECH.
+# Moved from two UI helpers («Шаблонний бінарний датчик», 2026-12-07); the entity IDs stay the same.
+# YAML template entities cannot be linked to a device (device_id exists only for UI helpers in HA 2026.11).
+
+template:
+  - binary_sensor:
+      - name: "TECH контур 1 насос"
+        unique_id: tech_eu_i_3_circuit_1_pump
+        default_entity_id: binary_sensor.tech_kontur_1_nasos
+        device_class: running
+        availability: "{{ state_attr('sensor.tech_rs_built_in_valve_1', 'valvePump') in ['on', 'off'] }}"
+        state: "{{ is_state_attr('sensor.tech_rs_built_in_valve_1', 'valvePump', 'on') }}"
+
+      - name: "TECH контур 2 насос"
+        unique_id: tech_eu_i_3_circuit_2_pump
+        default_entity_id: binary_sensor.tech_kontur_2_nasos
+        device_class: running
+        availability: "{{ state_attr('sensor.tech_rs_built_in_valve_2', 'valvePump') in ['on', 'off'] }}"
+        state: "{{ is_state_attr('sensor.tech_rs_built_in_valve_2', 'valvePump', 'on') }}"

@@ -1,0 +1,19 @@
+# /config/packages/tech_eu_i_3/tech_eu_i_3_outside.yaml
+# Outside temperature of the TECH EU-i-3 Plus, averaged over the last 5 minutes.
+# The raw sensor jumps by ~2 °C between reports; the average is calmer for the card and the graph.
+# average_step = time-weighted mean (each value counts for as long as it was the state), which suits
+# a cloud sensor that reports only on change. keep_last_sample: if nothing changes for 5 minutes,
+# the last value stays instead of the sensor becoming unknown.
+# statistics has no default_entity_id: the entity_id comes from the English name, keep it as it is;
+# a Ukrainian display name can be set in the UI (unique_id allows it).
+
+sensor:
+  - platform: statistics
+    name: "TECH outside temperature 5 min"
+    unique_id: tech_eu_i_3_outside_temperature_5_min
+    entity_id: sensor.tech_rs_temperatura_na_dvori
+    state_characteristic: average_step
+    max_age:
+      minutes: 5
+    keep_last_sample: true
+    precision: 1
