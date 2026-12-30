@@ -9,6 +9,7 @@ Home Assistant YAML packages for the TECH EU-i-3 Plus underfloor heating control
 | File | What it does |
 |---|---|
 | `tech_eu_i_3_pumps.yaml` | `binary_sensor.tech_kontur_1_nasos`, `binary_sensor.tech_kontur_2_nasos`: whether the pump of circuit 1 / 2 runs, from the `valvePump` attribute of the valve sensors |
+| `tech_eu_i_3_dhw.yaml` | `sensor.tech_dhw_set_temperature`, `sensor.tech_dhw_temperature`: set and current DHW temperature. Needs `number.tech_rs_dhw_dhw_temperature` enabled (tech-controllers menu entity); the packages only read it |
 | `tech_eu_i_3_outside.yaml` | `sensor.tech_outside_temperature_5_min`: the outside temperature as a 5-minute time-weighted average |
 
 ## Requirements
@@ -31,7 +32,7 @@ In the Terminal & SSH app:
 cd /config/packages
 git clone https://github.com/halupa-lab/tech-eu-i-3-packages.git tech_eu_i_3
 cd tech_eu_i_3
-git checkout v0.1.0
+git checkout v0.2.0
 ```
 
 Then Developer tools → YAML → **Check configuration**, reload **Template entities** and **Statistics** (or restart Home Assistant if a new sensor does not appear).

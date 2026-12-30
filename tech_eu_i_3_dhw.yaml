@@ -1,0 +1,30 @@
+# /config/packages/tech_eu_i_3/tech_eu_i_3_dhw.yaml
+# DHW tank as TECH EU-i-3 Plus sees it (third pump, second tank coil), tech-controllers v3.1.0 (eModul cloud).
+# - Set temperature: number.tech_rs_dhw_dhw_temperature, the menu value «DHW temperature». It is a control entity,
+#   disabled by default in this house: enable it once in the UI. This read-only copy is the one for dashboards;
+#   never put the number itself on a dashboard. Read-only: HA never writes to TECH.
+# - Current temperature: the DHW sensor of the controller. A value of -203 or similar (no sensor) counts as no data.
+# The on/off state of the DHW pump is not here: tech-controllers v3.1.0 gives no entity for it.
+# (sensor.kotelnia_tech_rs_dhw_pump is a temperature; switch.tech_rs_dhw_pump is a menu option, not the pump state.)
+
+template:
+  - sensor:
+      - name: "TECH ГВП задана температура"
+        unique_id: tech_eu_i_3_dhw_set_temperature
+        default_entity_id: sensor.tech_dhw_set_temperature
+        icon: mdi:thermometer-check
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        availability: "{{ states('number.tech_rs_dhw_dhw_temperature') | is_number }}"
+        state: "{{ states('number.tech_rs_dhw_dhw_temperature') | float }}"
+
+      - name: "TECH ГВП температура"
+        unique_id: tech_eu_i_3_dhw_temperature
+        default_entity_id: sensor.tech_dhw_temperature
+        icon: mdi:thermometer-water
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        availability: "{{ states('sensor.kotelnia_tech_rs_dhw_sensor_temperature') | float(-203) > -50 }}"
+        state: "{{ states('sensor.kotelnia_tech_rs_dhw_sensor_temperature') | float }}"
